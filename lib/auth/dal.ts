@@ -1,4 +1,5 @@
-﻿import "server-only";
+﻿
+import "server-only";
 
 import { cache } from "react";
 import { cookies } from "next/headers";
@@ -6,17 +7,13 @@ import { redirect } from "next/navigation";
 
 import { authContainer } from "@/features/auth/infrastructure/auth-container";
 import { AuthError } from "@/features/auth/domain/auth-error";
-import type { AuthUser } from "@/features/auth/domain/user";
+import type { AuthUser, UserRole } from "@/features/auth/domain/user";
 import { SESSION_COOKIE_NAME } from "./session";
-import type { UserRole } from "@/features/auth/domain/user";
 
-export const getCurrentUser = cache(
-  async (): Promise<AuthUser | null> => {
-    const cookieStore = await cookies();
-    const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-
-    if (!token) return null;
-
+// Cache uniquement la vérification du token.
+// Le token est fourni depuis le contexte de la requête.
+const verifyUserSession = cache(
+  async (token: string): Promise<AuthUser | null> => {
     try {
       return await authContainer.verifySession.execute(token);
     } catch (error) {
@@ -28,6 +25,18 @@ export const getCurrentUser = cache(
     }
   }
 );
+
+// Lecture des cookies hors de React cache.
+export async function getCurrentUser(): Promise<AuthUser | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+
+  if (!token) {
+    return null;
+  }
+
+  return verifyUserSession(token);
+}
 
 export async function requireUser(): Promise<AuthUser> {
   const user = await getCurrentUser();

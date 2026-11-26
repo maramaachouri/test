@@ -1,4 +1,6 @@
+
 import { NextResponse } from "next/server";
+import { unstable_rethrow } from "next/navigation";
 
 import { reportsContainer } from "@/features/reports/infrastructure/reports-container";
 import { reportErrorResponse } from "@/features/reports/presentation/report-error-response";
@@ -21,6 +23,7 @@ export async function GET() {
 
     return NextResponse.json(managers);
   } catch (error) {
+    unstable_rethrow(error);
     return reportErrorResponse(error);
   }
 }

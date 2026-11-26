@@ -2,7 +2,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 import { ChangeReportStatus } from "../../features/reports/application/use-cases/change-report-status";
-import { ReportError } from "../../features/reports/domain/report-error";
 import type { ReportRepository } from "../../features/reports/application/ports/report-repository";
 import type { Report } from "../../features/reports/domain/report";
 

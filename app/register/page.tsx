@@ -22,7 +22,7 @@ export default function RegisterPage() {
               Ensemble, améliorons notre communauté.
             </h1>
             <p className="text-lg leading-relaxed text-blue-100">
-              Rejoignez LocalImpact et participez à l'amélioration de votre
+              Rejoignez LocalImpact et participez à l&apos;amélioration de votre
               environnement en signalant les problèmes et en suivant leur résolution.
             </p>
           </div>

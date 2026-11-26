@@ -59,7 +59,8 @@ export class LoginUser {
       expiresAt,
     });
 
-    const { passwordHash: _passwordHash, ...authUser } = user;
+    const authUser = { ...user };
+    Reflect.deleteProperty(authUser, "passwordHash");
 
     return {
       user: authUser,

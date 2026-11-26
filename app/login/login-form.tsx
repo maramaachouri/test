@@ -80,7 +80,7 @@ export default function LoginForm() {
       </button>
 
       <p className="text-center text-sm text-slate-600">
-        Vous n'avez pas encore de compte ?{" "}
+        Vous n&apos;avez pas encore de compte ?{" "}
         <Link href="/register" className="font-semibold text-blue-600 hover:text-blue-700">
           Créer un compte
         </Link>

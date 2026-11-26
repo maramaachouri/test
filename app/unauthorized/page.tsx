@@ -14,16 +14,16 @@ export default function UnauthorizedPage() {
         </h1>
 
         <p className="mb-6 text-slate-600">
-          Vous n'avez pas les permissions nécessaires pour accéder à cette page.
-          Contactez un administrateur si vous pensez qu'il s'agit d'une erreur.
-        </p>
+  Vous n&apos;avez pas les permissions nécessaires pour accéder à cette page.
+  Contactez un administrateur si vous pensez qu&apos;il s&apos;agit d&apos;une erreur.
+</p>
 
-        <Link
-          href="/"
-          className="inline-flex rounded-lg bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-700"
-        >
-          Retour à l'accueil
-        </Link>
+<Link
+  href="/"
+  className="inline-flex rounded-lg bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-700"
+>
+  Retour à l&apos;accueil
+</Link>
       </div>
     </main>
   );
