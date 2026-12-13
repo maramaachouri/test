@@ -36,9 +36,9 @@ test("E2E-005 - Création d'un signalement", async ({ page, context }) => {
   await page.getByLabel("Mot de passe").fill(password);
   await page.getByRole("button", { name: "Se connecter" }).click();
 
-  await expect(
-    page.getByRole("button", { name: /déconnexion/i })
-  ).toBeVisible();
+await expect(
+  page.getByTestId("logout-button")
+).toBeVisible();
 
   // Accéder au formulaire
   await page.goto("/reports/new");
